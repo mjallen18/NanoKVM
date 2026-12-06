@@ -712,6 +712,39 @@ const en = {
         okBtn: 'Yes',
         cancelBtn: 'No'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Check for Updates',
         queryFailed: 'Get version failed',
@@ -812,6 +845,7 @@ const en = {
           update: 'System update',
           mcp: 'MCP service',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'AI assistant',
           effectConsoleView:
             'Shows the target screen, and sets the video mode, resolution, frame rate and quality that every viewer shares.',
@@ -831,6 +865,7 @@ const en = {
           effectMcp:
             'Issues a device-wide API key that drives the keyboard, mouse and screenshots outside the web session; a copied key keeps working after this grant is revoked unless the key is regenerated, which is offered when the grant is removed.',
           effectTailscale: 'Joins this device to a VPN mesh.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Drives the device through a local interface that the other grants do not restrict, so this is effectively full device control.',
           fullControlWarning: 'These grants amount to full device control:',

@@ -722,6 +722,39 @@ const hu = {
         okBtn: 'Yes',
         cancelBtn: 'No'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Frissítés keresése',
         queryFailed: 'Verzió lekérdezése sikertelen',
@@ -823,6 +856,7 @@ const hu = {
           update: 'Rendszerfrissítés',
           mcp: 'MCP szolgáltatás',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'AI-asszisztens',
           effectConsoleView:
             'Megjeleníti a célgép képernyőjét, és beállítja a minden néző által közösen használt videómódot, felbontást, képsebességet és minőséget.',
@@ -843,6 +877,7 @@ const hu = {
           effectMcp:
             'Eszközszintű API-kulcsot ad ki, amely a webes munkameneten kívül vezérli a billentyűzetet, az egeret és a képernyőképeket; egy másolat az engedély visszavonása után is működik, hacsak nem generálják újra a kulcsot, amit az engedély eltávolításakor felajánlunk.',
           effectTailscale: 'Csatlakoztatja ezt az eszközt egy VPN-hálózathoz.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Olyan helyi felületen keresztül vezérli az eszközt, amelyet a többi engedély nem korlátoz, így gyakorlatilag teljes eszközvezérlést jelent.',
           fullControlWarning: 'Ezek az engedélyek teljes eszközvezérlést jelentenek:',

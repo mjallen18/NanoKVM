@@ -728,6 +728,39 @@ const fr = {
         okBtn: 'Oui',
         cancelBtn: 'Non'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Vérifier les mises à jour',
         queryFailed: 'Impossible de vérifier les mises à jour. Veuillez réessayer.',
@@ -831,6 +864,7 @@ const fr = {
           update: 'Mise à jour système',
           mcp: 'Service MCP',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'Assistant IA',
           effectConsoleView:
             'Affiche l’écran cible et définit le mode vidéo, la résolution, la cadence et la qualité partagés par tous les spectateurs.',
@@ -851,6 +885,7 @@ const fr = {
           effectMcp:
             'Émet une clé API valable pour tout l’appareil qui pilote clavier, souris et captures hors de la session web ; une copie reste valide après révocation tant que la clé n’est pas régénérée, ce qui est proposé lors du retrait de l’autorisation.',
           effectTailscale: 'Rejoint cet appareil à un maillage VPN.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Pilote l’appareil via une interface locale que les autres autorisations ne limitent pas : cela équivaut au contrôle total de l’appareil.',
           fullControlWarning: 'Ces autorisations équivalent au contrôle total de l’appareil :',

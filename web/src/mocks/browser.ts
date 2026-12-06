@@ -3,7 +3,65 @@ import { setupWorker } from 'msw/browser';
 
 let isLoggedIn = false;
 
+// Walks Settings -> Nebula through every state. A config containing "bad"
+// fails validation like `nebula -test` would.
+const nebula = {
+  installed: false,
+  configured: false,
+  running: false,
+  autostart: false
+};
+const ok = () => HttpResponse.json({ code: 0, msg: 'success' });
+
 export const handlers = [
+  http.get('/api/extensions/nebula/status', () =>
+    HttpResponse.json({
+      code: 0,
+      data: {
+        ...nebula,
+        ip: nebula.running ? '10.1.1.20' : '',
+        lighthouseReachable: nebula.running,
+        version: nebula.installed ? '1.9.7' : ''
+      }
+    })
+  ),
+  http.post('/api/extensions/nebula/install', () => {
+    nebula.installed = true;
+    return ok();
+  }),
+  http.post('/api/extensions/nebula/uninstall', () => {
+    Object.assign(nebula, {
+      installed: false,
+      configured: false,
+      running: false,
+      autostart: false
+    });
+    return ok();
+  }),
+  http.post('/api/extensions/nebula/config', async ({ request }) => {
+    const { config } = (await request.json()) as { config: string };
+    if (config.includes('bad')) {
+      return HttpResponse.json({
+        code: -2,
+        msg: 'level=error msg="Failed to load config" error="no pki.ca path or PEM data provided"'
+      });
+    }
+    nebula.configured = true;
+    return ok();
+  }),
+  http.post('/api/extensions/nebula/start', () => {
+    Object.assign(nebula, { running: true, autostart: true });
+    return ok();
+  }),
+  http.post('/api/extensions/nebula/stop', () => {
+    nebula.running = false;
+    return ok();
+  }),
+  http.post('/api/extensions/nebula/restart', () => ok()),
+  http.post('/api/extensions/nebula/autostart', async ({ request }) => {
+    nebula.autostart = ((await request.json()) as { enabled: boolean }).enabled;
+    return ok();
+  }),
   http.post('/api/auth/login', () => {
     isLoggedIn = true;
     return HttpResponse.json({
@@ -84,6 +142,7 @@ export const handlers = [
           { id: 'update', group: 'host', risk: 'warn', implies: ['console.view'] },
           { id: 'mcp', group: 'services', risk: 'warn', implies: ['console.view'] },
           { id: 'tailscale', group: 'services', risk: 'info', implies: ['console.view'] },
+          { id: 'nebula', group: 'services', risk: 'info', implies: ['console.view'] },
           { id: 'ai', group: 'services', risk: 'warn', implies: ['console.view'] }
         ]
       }

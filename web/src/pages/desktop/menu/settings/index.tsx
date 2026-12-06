@@ -21,6 +21,7 @@ import * as api from '@/api/application.ts';
 import * as ls from '@/lib/localstorage.ts';
 import { keyboardLockAtom } from '@/jotai/keyboard.ts';
 import { submenuOpenCountAtom } from '@/jotai/settings.ts';
+import { Nebula as NebulaIcon } from '@/components/icons/nebula';
 import { Tailscale as TailscaleIcon } from '@/components/icons/tailscale';
 
 import { About } from './about';
@@ -29,6 +30,7 @@ import { Appearance } from './appearance';
 import { Device } from './device';
 import { MCP } from './mcp';
 import { Network } from './network';
+import { Nebula } from './nebula';
 import { Tailscale } from './tailscale';
 import { TerminalSessions } from './terminal';
 import { Update } from './update';
@@ -41,6 +43,7 @@ export const Settings = () => {
   const canUpdate = hasPermission('update');
   const canMcp = hasPermission('mcp');
   const canTailscale = hasPermission('tailscale');
+  const canNebula = hasPermission('nebula');
   const canTerminal = hasPermission('terminal');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,6 +74,15 @@ export const Settings = () => {
             id: 'tailscale',
             icon: <TailscaleIcon size={16} />,
             component: <Tailscale setIsLocked={setIsLocked} />
+          }
+        ]
+      : []),
+    ...(canNebula
+      ? [
+          {
+            id: 'nebula',
+            icon: <NebulaIcon size={16} />,
+            component: <Nebula setIsLocked={setIsLocked} />
           }
         ]
       : []),
