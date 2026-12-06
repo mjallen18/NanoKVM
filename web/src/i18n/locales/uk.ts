@@ -716,6 +716,39 @@ const uk = {
         okBtn: 'Так',
         cancelBtn: 'Ні'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Перевірити оновлення',
         queryFailed: 'Не вдалося отримати версію',
@@ -817,6 +850,7 @@ const uk = {
           update: 'Оновлення системи',
           mcp: 'Сервіс MCP',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'ШІ-асистент',
           effectConsoleView:
             'Показує екран цільової машини й задає режим відео, роздільну здатність, частоту кадрів і якість, спільні для всіх глядачів.',
@@ -835,6 +869,7 @@ const uk = {
           effectMcp:
             'Видає ключ API, чинний для всього пристрою: він керує клавіатурою, мишею та знімками екрана поза вебсеансом; копія ключа працює і після відкликання дозволу, якщо ключ не створити заново — це пропонується під час зняття дозволу.',
           effectTailscale: 'Підключає цей пристрій до мережі VPN.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Керує пристроєм через локальний інтерфейс, який не обмежується іншими дозволами, тому це фактично повний контроль над пристроєм.',
           fullControlWarning: 'Ці дозволи означають повний контроль над пристроєм:',

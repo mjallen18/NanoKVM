@@ -716,6 +716,39 @@ const id = {
         okBtn: 'Yes',
         cancelBtn: 'No'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Periksa pembaruan',
         queryFailed: 'Gagal mendapatkan versi',
@@ -817,6 +850,7 @@ const id = {
           update: 'Pembaruan sistem',
           mcp: 'Layanan MCP',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'Asisten AI',
           effectConsoleView:
             'Menampilkan layar target dan mengatur mode video, resolusi, laju bingkai, serta kualitas yang dipakai bersama semua penonton.',
@@ -837,6 +871,7 @@ const id = {
           effectMcp:
             'Menerbitkan kunci API untuk seluruh perangkat yang mengendalikan keyboard, mouse, dan tangkapan layar di luar sesi web; salinan kunci tetap berlaku setelah izin dicabut kecuali kunci dibuat ulang, yang ditawarkan saat izin dihapus.',
           effectTailscale: 'Menghubungkan perangkat ini ke jaringan VPN.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Mengendalikan perangkat melalui antarmuka lokal yang tidak dibatasi izin lain, sehingga setara dengan kendali penuh atas perangkat.',
           fullControlWarning: 'Izin ini setara dengan kendali penuh atas perangkat:',

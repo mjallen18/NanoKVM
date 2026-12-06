@@ -35,6 +35,7 @@ const (
 	// Service grants.
 	PermMcp       Permission = "mcp"
 	PermTailscale Permission = "tailscale"
+	PermNebula    Permission = "nebula"
 	PermAi        Permission = "ai"
 )
 
@@ -138,6 +139,12 @@ var permissionCatalog = []Descriptor{
 	},
 	{
 		Permission: PermTailscale,
+		Group:      GroupServices,
+		Risk:       RiskInfo,
+		Implies:    []Permission{PermConsoleView},
+	},
+	{
+		Permission: PermNebula,
 		Group:      GroupServices,
 		Risk:       RiskInfo,
 		Implies:    []Permission{PermConsoleView},

@@ -717,6 +717,39 @@ const ca = {
         okBtn: 'Sí',
         cancelBtn: 'No'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Comprova actualitzacions',
         queryFailed: 'Error en obtenir la versió',
@@ -819,6 +852,7 @@ const ca = {
           update: 'Actualització del sistema',
           mcp: 'Servei MCP',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'Assistent d’IA',
           effectConsoleView:
             'Mostra la pantalla de destí i defineix el mode de vídeo, la resolució, els fps i la qualitat que comparteixen tots els espectadors.',
@@ -839,6 +873,7 @@ const ca = {
           effectMcp:
             'Emet una clau API de tot el dispositiu que controla teclat, ratolí i captures fora de la sessió web; una còpia continua funcionant després de revocar el permís si no es regenera la clau, cosa que s’ofereix en retirar el permís.',
           effectTailscale: 'Uneix aquest dispositiu a una malla VPN.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Controla el dispositiu mitjançant una interfície local que els altres permisos no limiten, així que equival al control total del dispositiu.',
           fullControlWarning: 'Aquests permisos equivalen al control total del dispositiu:',

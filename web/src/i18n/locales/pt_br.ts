@@ -719,6 +719,39 @@ const pt_br = {
         okBtn: 'Sim',
         cancelBtn: 'Não'
       },
+      nebula: {
+        title: 'Nebula',
+        description: 'Reach this device over your Nebula mesh.',
+        loading: 'Loading...',
+        notInstall: 'Nebula is not installed.',
+        install: 'Install',
+        installing: 'Installing',
+        installFailed: 'Install failed. Check the network connection and try again.',
+        uninstall: 'Uninstall Nebula',
+        uninstallDesc: 'Stop Nebula and delete the binary and its config (including the host key)?',
+        okBtn: 'Yes',
+        cancelBtn: 'No',
+        configTitle: 'Config',
+        configHint:
+          'Paste or load a config.yml with the CA, host cert and key inlined. It is checked with nebula -test before it is saved, and is never shown again.',
+        loadFile: 'Load file',
+        save: 'Save',
+        cancel: 'Cancel',
+        replaceConfig: 'Replace config',
+        restartFailed: 'Config saved, but Nebula failed to restart.',
+        state: 'Status',
+        running: 'Running',
+        stopped: 'Stopped',
+        ip: 'Overlay IP',
+        lighthouse: 'Lighthouse',
+        lighthouseOk: 'Reachable',
+        lighthouseFail: 'Unreachable',
+        version: 'Version',
+        start: 'Start',
+        stop: 'Stop',
+        restart: 'Restart',
+        autostart: 'Start at boot'
+      },
       update: {
         title: 'Verificar Atualizações',
         queryFailed: 'Falha ao obter a versão',
@@ -820,6 +853,7 @@ const pt_br = {
           update: 'Atualização do sistema',
           mcp: 'Serviço MCP',
           tailscale: 'Tailscale',
+          nebula: 'Nebula',
           ai: 'Assistente de IA',
           effectConsoleView:
             'Mostra a tela de destino e define o modo de vídeo, a resolução, a taxa de quadros e a qualidade compartilhados por todos os espectadores.',
@@ -838,6 +872,7 @@ const pt_br = {
           effectMcp:
             'Emite uma chave de API de todo o dispositivo que controla teclado, mouse e capturas fora da sessão web; uma cópia continua válida após revogar a permissão, a menos que a chave seja regenerada, o que é oferecido ao remover a permissão.',
           effectTailscale: 'Conecta este dispositivo a uma malha VPN.',
+          effectNebula: 'Joins this device to a Nebula mesh.',
           effectAi:
             'Controla o dispositivo por uma interface local que as outras permissões não limitam, então equivale ao controle total do dispositivo.',
           fullControlWarning: 'Estas permissões equivalem ao controle total do dispositivo:',

@@ -15,6 +15,7 @@ export type Permission =
   | 'update'
   | 'mcp'
   | 'tailscale'
+  | 'nebula'
   | 'ai';
 
 // Group names the party a grant reaches: the console this account watches, the
