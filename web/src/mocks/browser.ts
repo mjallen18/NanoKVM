@@ -4,7 +4,8 @@ import { setupWorker } from 'msw/browser';
 let isLoggedIn = false;
 
 // Walks Settings -> Nebula through every state. A config containing "bad"
-// fails validation like `nebula -test` would.
+// fails validation like `nebula -test` would; one containing "restartfail"
+// saved while running makes the restart fail.
 const nebula = {
   installed: false,
   configured: false,
@@ -47,6 +48,10 @@ export const handlers = [
       });
     }
     nebula.configured = true;
+    if (config.includes('restartfail') && nebula.running) {
+      nebula.running = false;
+      return HttpResponse.json({ code: -3, msg: 'saved, but restart failed' });
+    }
     return ok();
   }),
   http.post('/api/extensions/nebula/start', () => {

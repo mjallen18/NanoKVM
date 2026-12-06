@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import * as api from '@/api/extensions/nebula.ts';
 
 type ConfigProps = {
-  onSuccess: () => void;
+  // warning is set when the config was saved but needs the user's attention.
+  onSuccess: (warning?: string) => void;
   onCancel?: () => void;
 };
 
@@ -42,8 +43,7 @@ export const Config = ({ onSuccess, onCancel }: ConfigProps) => {
         }
         if (rsp.code === -3) {
           setText('');
-          setErrMsg(t('settings.nebula.restartFailed'));
-          onSuccess();
+          onSuccess(t('settings.nebula.restartFailed'));
           return;
         }
         if (rsp.code !== 0) {

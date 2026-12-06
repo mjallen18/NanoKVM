@@ -25,8 +25,12 @@ check() {
 	fi
 }
 
+# A stale pidfile can name a PID that has since been reused, so only a
+# process actually called nebula counts.
 running() {
-	[ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
+	[ -f "$PIDFILE" ] || return 1
+	pid=$(cat "$PIDFILE")
+	[ -n "$pid" ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = "nebula" ]
 }
 
 start() {
@@ -36,12 +40,19 @@ start() {
 		return 0
 	fi
 	printf "Starting nebula: "
-	if start-stop-daemon -S -b -m -q -p "$PIDFILE" -x "$DAEMON" -- -config "$CONFIG"; then
-		echo "OK"
-	else
+	if ! start-stop-daemon -S -b -m -q -p "$PIDFILE" -x "$DAEMON" -- -config "$CONFIG"; then
 		echo "FAIL"
 		return 1
 	fi
+	# -b returns as soon as it has forked; catch a nebula that exits at once
+	# (bad cert, no tun device) so callers see the failure.
+	sleep 1
+	if ! running; then
+		rm -f "$PIDFILE"
+		echo "FAIL (nebula exited; check 'nebula -config $CONFIG' by hand)"
+		return 1
+	fi
+	echo "OK"
 }
 
 stop() {
@@ -51,7 +62,7 @@ stop() {
 		echo "not running"
 		return 0
 	fi
-	start-stop-daemon -K -q -p "$PIDFILE"
+	start-stop-daemon -K -q -n nebula -p "$PIDFILE"
 	# Wait for the tun device to be released so a restart can recreate it.
 	i=0
 	while running && [ $i -lt 5 ]; do

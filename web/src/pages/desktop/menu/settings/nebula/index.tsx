@@ -23,6 +23,7 @@ export const Nebula = ({ setIsLocked }: NebulaProps) => {
   const [status, setStatus] = useState<Status>();
   const [isReplacing, setIsReplacing] = useState(false);
   const [errMsg, setErrMsg] = useState('');
+  const [notice, setNotice] = useState('');
   const inFlight = useRef(false);
 
   useEffect(() => {
@@ -54,9 +55,15 @@ export const Nebula = ({ setIsLocked }: NebulaProps) => {
       });
   }
 
-  function onConfigSaved() {
+  function onConfigSaved(warning?: string) {
+    setNotice(warning ?? '');
     setIsReplacing(false);
     getStatus();
+  }
+
+  function replaceConfig() {
+    setNotice('');
+    setIsReplacing(true);
   }
 
   return (
@@ -81,7 +88,10 @@ export const Nebula = ({ setIsLocked }: NebulaProps) => {
           )}
 
           {status.installed && status.configured && !isReplacing && (
-            <Run status={status} onChange={getStatus} onReplace={() => setIsReplacing(true)} />
+            <>
+              {notice && <div className="pt-5 text-amber-500">{notice}</div>}
+              <Run status={status} onChange={getStatus} onReplace={replaceConfig} />
+            </>
           )}
         </>
       )}

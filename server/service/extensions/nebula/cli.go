@@ -8,6 +8,8 @@ import (
 	"strings"
 
 	"NanoKVM-Server/utils"
+
+	log "github.com/sirupsen/logrus"
 )
 
 // Paths are variables so tests can point them at a temp dir.
@@ -23,10 +25,18 @@ var runScript = func(action string) error {
 	if _, err := os.Stat(script); err != nil {
 		script = ScriptBackupPath
 	}
-	return exec.Command("sh", script, action).Run()
+	out, err := exec.Command("sh", script, action).CombinedOutput()
+	if err != nil {
+		log.Errorf("%s %s: %s: %s", script, action, err, strings.TrimSpace(string(out)))
+	}
+	return err
 }
 
-var isRunning = func() bool {
+var isRunning = processRunning
+
+// processRunning trusts the pidfile only if that PID is still a process named
+// nebula: a stale pidfile's PID may have been reused by anything.
+func processRunning() bool {
 	b, err := os.ReadFile(PidPath)
 	if err != nil {
 		return false
@@ -35,8 +45,8 @@ var isRunning = func() bool {
 	if err != nil || pid <= 0 {
 		return false
 	}
-	_, err = os.Stat("/proc/" + strconv.Itoa(pid))
-	return err == nil
+	comm, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/comm")
+	return err == nil && strings.TrimSpace(string(comm)) == "nebula"
 }
 
 func isInstalled() bool {
