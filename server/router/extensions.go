@@ -3,6 +3,7 @@ package router
 import (
 	"NanoKVM-Server/authn"
 	"NanoKVM-Server/middleware"
+	"NanoKVM-Server/service/extensions/nebula"
 	"NanoKVM-Server/service/extensions/tailscale"
 
 	"github.com/gin-gonic/gin"
@@ -26,4 +27,21 @@ func extensionsRouter(r *gin.Engine) {
 	api.POST("/tailscale/start", ts.Start)         // tailscale start
 	api.POST("/tailscale/stop", ts.Stop)           // tailscale stop
 	api.POST("/tailscale/restart", ts.Restart)     // tailscale restart
+
+	nebulaApi := r.Group("/api/extensions").Use(
+		middleware.CheckToken(),
+		middleware.RequirePermission(authn.PermNebula),
+	)
+
+	nb := nebula.NewService()
+
+	nebulaApi.POST("/nebula/install", nb.Install)        // install nebula
+	nebulaApi.POST("/nebula/uninstall", nb.Uninstall)    // uninstall nebula
+	nebulaApi.GET("/nebula/status", nb.GetStatus)        // get nebula status
+	nebulaApi.GET("/nebula/config", nb.GetConfig)        // get config summary (never the file)
+	nebulaApi.POST("/nebula/config", nb.SetConfig)       // validate and save config
+	nebulaApi.POST("/nebula/start", nb.Start)            // nebula start
+	nebulaApi.POST("/nebula/stop", nb.Stop)              // nebula stop
+	nebulaApi.POST("/nebula/restart", nb.Restart)        // nebula restart
+	nebulaApi.POST("/nebula/autostart", nb.SetAutostart) // toggle start at boot
 }
